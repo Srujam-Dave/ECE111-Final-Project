@@ -6,10 +6,16 @@ module mem					(
    input         [9:0]    addr,
    input                  d_i,		// data
    output logic           d_o);
-memory core itself   
-   logic                  mem   [1024];
 
-   always @ (posedge clk) 
+   logic[7:0] mem[1023:0];
+
+   always @ (posedge clk) begin
+      if (wr) begin 
+         mem[addr] = d_i;
+      end
+
+      d_o = mem[addr];
+   end
 /*
    write synchronously to memory core if enabled
    read synchronously at all times (equiv. to DFF at mem data out)
