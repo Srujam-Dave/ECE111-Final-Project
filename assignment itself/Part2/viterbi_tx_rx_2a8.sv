@@ -44,7 +44,7 @@ module viterbi_tx_rx #(parameter N=5) (
         if((word_ct<256) &&((word_ct[N-1:0]=='1)||(word_ct[N-1:0] == ( (1 << N) - 2 )))) begin	 // err_trig[N-1:0]
             error_counter   <= error_counter + 1;
 //  N controls average rate of error injection
-		    err_inj        <= 2'b01;
+		    err_inj        <= 2'b11;
             encoder_o_reg  <= encoder_o^err_inj;	 // inject bad bits 
          end
          else begin       		   // clean version
