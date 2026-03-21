@@ -15,8 +15,8 @@ module ACS		                        // add-compare-select
 
 /* Fill in the guts per ACS instructions
 */
-        assign path_cost_0=path_0_bmc+path_0_pmc;
-        assign path_cost_1= path_1_bmc+path_1_pmc;
+    assign path_cost_0=path_0_bmc+path_0_pmc;
+    assign path_cost_1= path_1_bmc+path_1_pmc;
     always_comb begin
         if(!path_0_valid && !path_1_valid) begin 
             valid_o=0;
